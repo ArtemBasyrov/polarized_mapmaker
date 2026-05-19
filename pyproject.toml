@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polarized_mapmaker"
+version = "0.1.0"
+description = "Joint (I, Q, U) CG mapmaker for CMB polarization with optional HWP modulation."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Polarized Mapmaker Authors" }]
+keywords = ["cmb", "mapmaking", "polarization", "healpix", "hwp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.10",
+    "healpy>=1.16",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+polarized-mapmaker = "polarized_mapmaker.run_mapmaker:main"
+
+[project.urls]
+Homepage = "https://github.com/ArtemBasyrov/polarized_mapmaker"
+Issues = "https://github.com/ArtemBasyrov/polarized_mapmaker/issues"
+
+# Flat layout: the repo root is also the package directory.
+# Map the package name to "." and list it explicitly so setuptools does not
+# try to autodiscover (which would also pull in tests/).
+[tool.setuptools]
+packages = ["polarized_mapmaker"]
+package-dir = { "polarized_mapmaker" = "." }
+
+[tool.setuptools.package-data]
+polarized_mapmaker = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
